@@ -121,7 +121,7 @@ ORDER BY order_id;
 
 `LAG()` avoids an O(n²) self-join: partitioned by `order_id` and ordered by time, it pulls the previous successful payment's amount/timestamp into the current row in a single sorted pass, so a plain `WHERE` can then compare same-amount, close-in-time pairs directly.
 
-## Methodology Notes (worth reading before an interview)
+## Methodology Notes 
 
 - **Confirmed leakage vs. risk exposure vs. at-risk revenue** are treated as three different categories, not lumped together — overstating "losses" by counting flagged-but-unconfirmed fraud as hard loss would be a credibility problem in front of a technical interviewer, so the final summary keeps them separate.
 - **Every finding was validated against planted ground truth** before being trusted (e.g., the duplicate-charge query returns exactly 383 rows, matching the number planted by the generator).
@@ -152,6 +152,6 @@ SETUP.md                   -- how to restore the database locally
 
 See [`SETUP.md`](SETUP.md) for restoring the database in your own PostgreSQL instance (~2 minutes).
 
-## AI Productivity Note
+---
 
-This project's SQL logic, business framing, and validation were developed interactively with Claude (Anthropic) as a learning/pair-analysis tool — used to design the schema, generate a reproducible synthetic dataset with known ground truth for validation, and to work through each query's reasoning (why a window function was needed, why a specific partition/order choice was correct, common bugs like `TO_CHAR` silently collapsing the year in a `GROUP BY`). Every query was independently re-derived and validated against the planted ground truth, not accepted as-is — the goal was to build genuine understanding of the CTE / window-function reasoning underneath each result, not just a working query.
+*Built with AI-assisted learning tools; all queries independently understood, debugged, and validated.*
